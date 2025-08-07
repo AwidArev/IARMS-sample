@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IARMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- 🔗 External CSS -->
+</head>
+
+<body>
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <img src="Logo/Logo1.png" alt="Logo" class="logo" onclick="navigate('index.html')">
+    <img src="NavBar.png" alt="Navigation Bar" class="nav-bg">
+
+    <div class="nav-links">
+      <a href="index.html" class="nav-icon" title="Home">
+        <img src="header/HomeIcon.png" alt="Home">
+      </a>
+      <a href="Roster.html" class="nav-icon" title="Roster">
+        <img src="header/RosterIcon.png" alt="Roster">
+      </a>
+      <a href="IARMS_LP.html" class="nav-icon" title="Portal">
+        <img src="header/PortalIcon.png" alt="Portal">
+      </a>
+    </div>
+
+    <!-- Social Media -->
+    <div class="social-icons">
+      <a href="https://www.facebook.com/profile.php?id=100089995141030" target="_blank" onclick="fadeOpen(event, this.href)">
+        <img src="SocMed/fb.png" alt="Facebook">
+      </a>
+      <a href="https://www.instagram.com/cefi_zen/" target="_blank" onclick="fadeOpen(event, this.href)">
+        <img src="SocMed/ig.png" alt="Instagram">
+      </a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+      <input type="text" placeholder="Search..." class="search-input">
+      <button class="search-button">
+        <img src="searchbtn.png" alt="Search" class="search-icon">
+      </button>
+    </div>
+  </nav>
+
+  <!-- Background Slider -->
+  <div class="slider-container">
+    <img src="imgBG/01.png" class="slide active" alt="Slide 1">
+    <img src="imgBG/02.png" class="slide" alt="Slide 2">
+    <img src="imgBG/03.png" class="slide" alt="Slide 3">
+    <img src="imgBG/04.png" class="slide" alt="Slide 4">
+    <img src="imgBG/05.png" class="slide" alt="Slide 5">
+  </div>
+
+  <!-- Slider Content -->
+  <div class="slider-content">
+    <h1>CEFI Athletics Department</h1>
+    <p>Welcome to the heart of our school spirit—the CEFI Athletics Department!</p>
+    <p>Here, sports are more than just games. It’s where hard work, teamwork, and passion come together...</p>
+  </div>
+
+  <!-- Explore Button -->
+  <button class="explore-btn" onclick="navigate('about.html')">Read more</button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <img src="Footer.png" alt="Footer">
+    <div class="footer-text">
+      <p>Copyright © 2025 Calayan Educational Foundation Inc.
+      <br>Information and Communications Technology Department</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script> <!-- 🔗 External JS -->
+</body>
+</html>

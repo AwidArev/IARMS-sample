@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IARMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pathway Gothic One', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards;
+      background: url('aboutBG.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #111;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #DFA611;
+      border-top-color: #013C10;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .navbar {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      position: absolute;
+      top: 15px;
+      left: 35px;
+      height: 30px;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .nav-bg {
+      width: 120%;
+      height: 60px;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      right: 0px;
+    }
+
+    .nav-links {
+      position: absolute;
+      right: 1000px;
+      top: 30px;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 75px; /* Adjust spacing between icons */
+      z-index: 3;
+    }
+
+    .nav-icon {
+      position: relative;
+      display: flex;
+      left: 150px;
+      justify-content: center;
+      align-items: center;
+      width: 20px; /* Adjust size of the icons */
+      height: auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1); /* Slight zoom on hover */
+    }
+
+    /*.nav-icon:hover::after {
+      content: attr(title); /* Display the title attribute as text 
+      position: absolute;
+      bottom: -20px;  Position the text below the icon 
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 10px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      white-space: nowrap;
+      z-index: 10;
+    }*/
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      font-family: 'Pathway Gothic One', sans-serif;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: white;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #e0e0e0;
+      transform: translateY(-2px);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .social-icons {
+      position: absolute;
+      right: 60px;
+      top: 30px;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 35px;
+      z-index: 3;
+    }
+
+    .social-icons img {
+      height: 32px;
+      padding: 3px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .social-icons img:hover {
+      filter: brightness(1.2);
+      transform: scale(1.1);
+    }
+
+    .search-container {
+    position: absolute;
+    top: 9px; /* Align with the logo */
+    left: 300px; /* Adjust to align horizontally with the logo */
+    display: flex;
+    align-items: center;
+    z-index: 3;
+    width: 100%;
+    max-width: 200px; /* Adjust the width for responsiveness */
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px solid #013C10;
+    border-radius: 25px;
+    font-size: 16px;
+    font-family: 'Pathway Gothic One', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+    padding-right: 45px; /* Add space for the button inside the input */
+  }
+
+  .search-input:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  }
+
+  .search-button {
+    position: absolute;
+    right: 10px; /* Position the button inside the input */
+    background-color: transparent;
+    border: none;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .search-button:hover {
+    transform: scale(1.1);
+  }
+
+  .search-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(1.2);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .search-container {
+      left: 20px; /* Adjust for smaller screens */
+      max-width: 250px;
+    }
+
+    .search-input {
+      font-size: 14px;
+    }
+
+    .search-button {
+      width: 25px;
+      height: 25px;
+    }
+
+    .search-icon {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+    .footer {
+      width: 100%;
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+      height: 65px;
+    }
+
+    .footer img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .footer-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .about-text-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 65px;
+      margin: 140px auto 100px;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      max-width: 500px;
+      height: auto;
+      opacity: 0;
+      animation: fadeInUp 0.7s ease forwards;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .categories-container {
+      display: flex;
+      justify-content: center; /* Center align horizontally */
+      align-items: center;
+      gap: 65px; /* Add spacing between images */
+      margin-top: 50px; /* Add spacing above the container */
+    }
+
+    .category-image {
+      width: 350px; /* Set a fixed width for the images */
+      height: auto; /* Maintain aspect ratio */
+      border-radius: 35px; /* Add rounded corners */
+      /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); Add shadow for better visibility */
+      transition: transform 0.3s ease, filter 0.3s ease; /* Smooth hover effects */
+      margin-bottom: 50px;
+      cursor: pointer; /* Change cursor to pointer */
+    }
+
+    .category-image:hover {
+      transform: scale(1.1); /* Slight zoom on hover */
+      
+    }
+
+    
+  </style>
+</head>
+<body>
+  <div id="page-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <nav class="navbar">
+    <img src="Logo/Logo1.png" alt="Logo" class="logo" onclick="navigate('index.html')">
+    <img src="NavBar.png" alt="Navigation Bar" class="nav-bg">
+
+    <div class="nav-links">
+      <a href="index.html" class="nav-icon" title="Home">
+        <img src="header/HomeIcon.png" alt="Home">
+      </a>
+      <a href="Roster.html" class="nav-icon" title="Roster">
+        <img src="header/RosterIcon.png" alt="Roster">
+      </a>
+      <a href="IARMS_LP.html" class="nav-icon" title="Portal">
+        <img src="header/PortalIcon.png" alt="Portal">
+      </a>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/profile.php?id=100089995141030" target="_blank" onclick="fadeOpen(event, this.href)">
+        <img src="SocMed/fb.png" alt="Facebook">
+      </a>
+      <a href="https://www.instagram.com/cefi_zen/" target="_blank" onclick="fadeOpen(event, this.href)">
+        <img src="SocMed/ig.png" alt="Instagram">
+      </a>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search..." class="search-input">
+      <button class="search-button">
+        <img src="searchbtn.png" alt="Search" class="search-icon">
+      </button>
+    </div>
+  </nav>
+
+  <div class="about-text-container">
+    <img src="aboutTxt.png" alt="About Text 1" class="about-text">
+    <img src="aboutTxt2.png" alt="About Text 2" class="about-text">
+  </div>
+
+  <div class="categories-container">
+    <a href="registration.html">
+      <img src="categories/01.png" alt="Category 1" class="category-image">
+    </a>
+    <a href="coach-registration.html">
+      <img src="categories/02.png" alt="Category 2" class="category-image">
+    </a>
+    <a href="login.html">
+      <img src="categories/03.png" alt="Category 3" class="category-image">
+    </a>
+  </div>
+
+  <footer class="footer">
+    <img src="Footer.png" alt="Footer">
+    <div class="footer-text">
+      <p>&copy; 2025 Calayan Educational Foundation Inc.<br>
+      Information and Communications Technology Department</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.getElementById('page-loader').classList.add('hidden');
+    });
+
+    const images = document.querySelectorAll('.about-text');
+
+    images.forEach(image => {
+      image.addEventListener('click', () => {
+        const existingZoomed = document.querySelector('.zoomed');
+        const existingOverlay = document.querySelector('.overlay');
+
+        if (image.classList.contains('zoomed')) {
+          image.classList.remove('zoomed');
+          if (existingOverlay) existingOverlay.remove();
+        } else {
+          if (existingZoomed) existingZoomed.classList.remove('zoomed');
+          if (existingOverlay) existingOverlay.remove();
+
+          const overlay = document.createElement('div');
+          overlay.classList.add('overlay');
+          document.body.appendChild(overlay);
+
+          image.classList.add('zoomed');
+
+          overlay.addEventListener('click', () => {
+            image.classList.remove('zoomed');
+            overlay.remove();
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

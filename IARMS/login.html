@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IARMS - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Pathway Gothic One', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: url('aboutBG.png') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 40px;
+      border-radius: 35px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      animation: fadeInUp 0.6s ease forwards;
+      transform: translateY(20px);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .system-title {
+      font-size: 28px;
+      color: #013C10;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #013C10;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: #D9D9D9;
+      font-size: 14px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 35px;
+      background-color: #013C10;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #09521b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-switch {
+      margin: 20px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .login-option {
+      flex: 1;
+      padding: 10px;
+      background-color: #013C10;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 0 5px;
+      transition: background 0.3s;
+      font-size: 14px;
+    }
+
+    .login-option.active {
+      background-color: #D4AF37;
+      color: #013C10;
+    }
+
+    .forgot-password {
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #2E8B57;
+      cursor: pointer;
+      display: block;
+      text-align: right;
+    }
+
+    /* .home-icon-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: #2E8B57;
+      color: #fff;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .home-icon-button img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .home-icon-button:hover {
+      background-color: #3CB371;
+      transform: scale(1.1);*/
+  
+
+    /* Back Button */
+    .back-icon-button {
+            position: fixed;
+            top: 30px;
+            left: 30px; /* Position the back button on the right */
+            background-color: #2E8B57;
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .back-icon-button img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-icon-button:hover {
+            background-color: #D4AF37;
+            transform: scale(1.1);
+        }
+
+        .back-icon-button:hover img {
+            transform: rotate(-360deg) scale(1.2);
+        }
+  </style>
+</head>
+<body>
+  <!--<a href="index.html" class="home-icon-button" title="Back to Home">
+    <img src="HomeIcon.png" alt="Home">
+  </a> -->
+  <a href="IARMS_LP.html" class="back-icon-button" title="Back to IARMS">
+    <img src="backicon.png" alt="Back">
+</a>
+
+  <div class="login-card">
+    <div class="system-title">CALAYAN<br>INTEGRATED ATHLETICS<br>RESOURCES MANAGEMENT SYSTEM</div>
+
+    <div class="login-switch">
+      <div class="login-option active" onclick="switchLogin('coach')">Coach</div>
+      <div class="login-option" onclick="switchLogin('admin')">Admin</div>
+    </div>
+
+    <form id="coach-form">
+      <div class="form-group">
+        <label for="coach-email">Email</label>
+        <input type="email" id="coach-email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="coach-password">Password</label>
+        <input type="password" id="coach-password" placeholder="Enter your password" required>
+      </div>
+      <span class="forgot-password" onclick="resetPassword('coach')">Forgot Password?</span>
+      <button type="submit" class="submit-btn">Login as Coach</button>
+    </form>
+
+    <form id="admin-form" style="display:none">
+      <div class="form-group">
+        <label for="admin-username">Username</label>
+        <input type="text" id="admin-username" placeholder="Enter your username" required>
+      </div>
+      <div class="form-group">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" placeholder="Enter your password" required>
+      </div>
+      <span class="forgot-password" onclick="resetPassword('admin')">Forgot Password?</span>
+      <button type="submit" class="submit-btn">Login as Admin</button>
+    </form>
+  </div>
+
+  <script>
+    function switchLogin(type) {
+      const coachForm = document.getElementById('coach-form');
+      const adminForm = document.getElementById('admin-form');
+      const options = document.querySelectorAll('.login-option');
+
+      options.forEach(opt => opt.classList.remove('active'));
+
+      if (type === 'coach') {
+        coachForm.style.display = 'block';
+        adminForm.style.display = 'none';
+        options[0].classList.add('active');
+      } else {
+        coachForm.style.display = 'none';
+        adminForm.style.display = 'block';
+        options[1].classList.add('active');
+      }
+    }
+
+    function resetPassword(userType) {
+      alert(`Password reset instructions sent to ${userType}'s registered contact.`);
+    }
+  </script>
+</body>
+</html>

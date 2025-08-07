@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pathway Gothic One', sans-serif;
+        }
+
+        body {
+            font-family: 'Pathway Gothic One', sans-serif;
+            background: url('aboutBG.png') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .registration-container {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid #013C10;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #013C10;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #013C10;
+        }
+
+        input, select {
+            border: 1px solid #013C10;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #013C10;
+            border-radius: 15px;
+            font-size: 16px;
+            background-color: #ffffff;
+        }
+
+        input:focus {
+            border-color: #013C10;
+            box-shadow: 0 0 8px rgba(1, 60, 16, 0.5);
+            outline: none;
+        }
+
+        .login-option:hover, .login-option.active-option {
+            border-color: #013C10;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #013C10;
+            box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.2);
+        }
+
+        button {
+            background-color: #013C10;
+            color: #D4AF37;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background-color: #09521b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        .file-upload {
+            border: 2px dashed #013C10;
+            padding: 20px;
+            text-align: left;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+        }
+
+        .file-upload h3 {
+            color: #013C10;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+    </style>
+    <style>
+        /* Add this to the existing styles */
+       /* .home-icon-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: #2E8B57;
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .home-icon-button img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .home-icon-button:hover {
+            background-color: #3CB371;
+            transform: scale(1.1);
+        }
+
+        .home-icon-button:hover img {
+            transform: rotate(360deg) scale(1.2);
+        }*/
+        .back-icon-button {
+            position: fixed;
+            top: 30px;
+            left: 30px; /* Position the back button on the right */
+            background-color: #2E8B57;
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .back-icon-button img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-icon-button:hover {
+            background-color: #D4AF37;
+            transform: scale(1.1);
+        }
+
+        .back-icon-button:hover img {
+            transform: rotate(-360deg) scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Replace the back button with this -->
+     <!--<a href="index.html" class="home-icon-button" title="Back to Home">
+    <img src="HomeIcon.png" alt="Home">
+  </a> -->
+  <a href="IARMS_LP.html" class="back-icon-button" title="Back to IARMS">
+    <img src="backicon.png" alt="Back">
+</a>
+
+    <div class="registration-container">
+        <h1>Athlete Registration Form</h1>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+            <div class="form-group">
+                <label for="birthdate">Birthdate</label>
+                <input type="date" id="birthdate" name="birthdate" required>
+            </div>
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Prefer not to say</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="contactNumber">Contact Number</label>
+                <input type="tel" id="contactNumber" name="contactNumber" required>
+            </div>
+            <div class="form-group">
+                <label for="guardianName">Guardian's Name</label>
+                <input type="text" id="guardianName" name="guardianName" required>
+            </div>
+            <div class="form-group">
+                <label for="guardianContact">Guardian's Contact Number</label>
+                <input type="tel" id="guardianContact" name="guardianContact" required>
+            </div>
+            <div class="form-group">
+                <label for="course">Course</label>
+                <select id="course" name="course" required>
+                    <option value="">Select Course</option>
+                    <option value="bsit">BS Information Technology</option>
+                    <option value="bscs">BS Computer Science</option>
+                    <option value="bsis">BS Information Systems</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="yearLevel">Year Level</label>
+                <select id="yearLevel" name="yearLevel" required>
+                    <option value="">Select Year Level</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                    <option value="5">5th Year</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="sport">Sport</label>
+                <select id="sport" name="sport" required>
+                    <option value="">Select Sport</option>
+                    <option value="basketball">Basketball</option>
+                    <option value="volleyball">Volleyball</option>
+                    <option value="football">Football</option>
+                    <option value="badminton">Badminton</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="ict">ICT Department</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="business">Business</option>
+                </select>
+            </div>
+
+            <div class="file-upload">
+                <h3>Required Documents</h3>
+                <div class="form-group">
+                    <label for="birthCertificate">Birth Certificate</label>
+                    <input type="file" id="birthCertificate" name="birthCertificate" accept=".pdf,.jpg,.jpeg,.png" required>
+                </div>
+                <div class="form-group">
+                    <label for="consentForm">Consent Form</label>
+                    <input type="file" id="consentForm" name="consentForm" accept=".pdf,.jpg,.jpeg,.png" required>
+                </div>
+                <div class="form-group">
+                    <label for="picture">2x2 Picture</label>
+                    <input type="file" id="picture" name="picture" accept=".jpg,.jpeg,.png" required>
+                </div>
+                <div class="form-group">
+                    <label for="schoolId">School ID</label>
+                    <input type="file" id="schoolId" name="schoolId" accept=".pdf,.jpg,.jpeg,.png" required>
+                </div>
+            </div>
+
+            <button type="submit">Submit Registration</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration submitted successfully!');
+            // Actual form submission logic goes here
+        });
+    </script>
+</body>
+</html>

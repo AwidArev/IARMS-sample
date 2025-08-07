@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pathway Gothic One', sans-serif;
+        }
+
+        body {
+            font-family: 'Pathway Gothic One', sans-serif;
+            background: url('aboutBG.png') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .registration-container {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid #013C10;
+            backdrop-filter: blur(5px);
+            animation: fadeInScale 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #013C10;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #013C10;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #013C10;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #013C10;
+            box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.2);
+        }
+
+        button {
+            background-color: #013C10;
+            color: #D4AF37;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background-color: #09521b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Floating Home Button 
+        .home-icon-button {
+            position: fixed;
+            top: 20px;
+            left: 30px;
+            background-color: #2E8B57;
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .home-icon-button img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .home-icon-button:hover {
+            background-color: #D4AF37;
+            transform: scale(1.1);
+        }
+
+        .home-icon-button:hover img {
+            transform: /*rotate(360deg) scale(1.2);*/
+        
+
+        /* Back Button */
+        .back-icon-button {
+            position: fixed;
+            top: 30px;
+            left: 30px; /* Position the back button on the right */
+            background-color: #2E8B57;
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .back-icon-button img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-icon-button:hover {
+            background-color: #D4AF37;
+            transform: scale(1.1);
+        }
+
+        .back-icon-button:hover img {
+            transform: rotate(-360deg) scale(1.2);
+        }
+    </style>
+</head>
+<body>
+   <!-- Add this at the beginning of the body 
+    <a href="index.html" class="home-icon-button" title="Back to Home">
+        <img src="HomeIcon.png" alt="Home">
+    </a>-->
+
+    <!-- Back Icon Button -->
+    <a href="IARMS_LP.html" class="back-icon-button" title="Back to IARMS">
+        <img src="backicon.png" alt="Back">
+    </a>
+
+    <div class="registration-container">
+        <h1>Coach Registration Form</h1>
+        
+        <form id="coachRegistrationForm">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sport">Sport Specialization</label>
+                <select id="sport" name="sport" required>
+                    <option value="">Select Sport</option>
+                    <option value="basketball">Basketball</option>
+                    <option value="volleyball">Volleyball</option>
+                    <option value="football">Football</option>
+                    <option value="badminton">Badminton</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Years of Coaching Experience</label>
+                <input type="number" id="experience" name="experience" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="certifications">Certifications (if any)</label>
+                <input type="file" id="certifications" name="certifications" accept=".pdf,.doc,.docx">
+            </div>
+
+            <div class="form-group">
+                <label for="references">Professional References</label>
+                <textarea id="references" name="references" rows="3"></textarea>
+            </div>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('coachRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Application submitted successfully!');
+        });
+    </script>
+</body>
+</html>

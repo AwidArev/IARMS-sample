@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IARMS - Athletics Department</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pathway Gothic One', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #111;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #DFA611;
+      border-top-color: #013C10;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .navbar {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      position: absolute;
+      top: 15px;
+      left: 35px;
+      height: 30px;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .nav-bg {
+      width: 120%;
+      height: 60px;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      right: 0px;
+    }
+
+    .nav-links {
+      position: absolute;
+      right: 900px;
+      top: 30px;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 75px; /* Adjust spacing between icons */
+      z-index: 3;
+    }
+
+    .nav-icon {
+      position: relative;
+      display: flex;
+      left: 150px;
+      justify-content: center;
+      align-items: center;
+      width: 20px; /* Adjust size of the icons */
+      height: auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1); /* Slight zoom on hover */
+    }
+
+    /*.nav-icon:hover::after {
+      content: attr(title); /* Display the title attribute as text 
+      position: absolute;
+      bottom: -20px;  Position the text below the icon 
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 10px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      white-space: nowrap;
+      z-index: 10;
+    }*/
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      font-family: 'Pathway Gothic One', sans-serif;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: white;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #e0e0e0;
+      transform: translateY(-2px);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .social-icons {
+      position: absolute;
+      right: 60px;
+      top: 30px;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 35px;
+      z-index: 3;
+    }
+
+    .social-icons img {
+      height: 32px;
+      padding: 3px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .social-icons img:hover {
+      filter: brightness(1.2);
+      transform: scale(1.1);
+    }
+
+    .search-container {
+    position: absolute;
+    top: 9px; /* Align with the logo */
+    left: 300px; /* Adjust to align horizontally with the logo */
+    display: flex;
+    align-items: center;
+    z-index: 3;
+    width: 100%;
+    max-width: 200px; /* Adjust the width for responsiveness */
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px solid #013C10;
+    border-radius: 25px;
+    font-size: 16px;
+    font-family: 'Pathway Gothic One', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+    padding-right: 45px; /* Add space for the button inside the input */
+  }
+
+  .search-input:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  }
+
+  .search-button {
+    position: absolute;
+    right: 10px; /* Position the button inside the input */
+    background-color: transparent;
+    border: none;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .search-button:hover {
+    transform: scale(1.1);
+  }
+
+  .search-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(1.2);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .search-container {
+      left: 20px; /* Adjust for smaller screens */
+      max-width: 250px;
+    }
+
+    .search-input {
+      font-size: 14px;
+    }
+
+    .search-button {
+      width: 25px;
+      height: 25px;
+    }
+
+    .search-icon {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+    .footer {
+      width: 100%;
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+      height: 65px;
+    }
+
+    .footer img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .footer-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .hero-banner {
+      margin-top: 20px;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 450px;
+      display: block;
+      object-fit: cover;
+      opacity: .3;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 250px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #013C10;
+      font-size: 64px;
+      font-family: 'Pathway Gothic One', sans-serif;
+      text-align: center;
+      padding: 0 20px;
+      z-index: 2;
+    }
+
+    .news-section {
+      padding: 50px 20px;
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    .news-section h2 {
+      font-family: 'Pathway Gothic One', sans-serif;
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .carousel {
+      display: flex;
+      overflow: hidden;
+      position: relative;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      display: flex;
+      gap: 45px;
+      justify-content: center;
+    }
+
+    .carousel-slide a {
+      display: block;
+    }
+
+    .carousel-slide img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .carousel-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #013c10;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 24px;
+      z-index: 1;
+    }
+
+    .carousel-button.left {
+      left: 10px;
+    }
+
+    .carousel-button.right {
+      right: 10px;
+    }
+/* Hover effect for arrows */
+.carousel-button:hover {
+  background-color: #013C10;
+  transform: scale(1.1);
+  color: #fff;
+}
+
+/* Smooth transitions for buttons */
+.carousel-button {
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover effect for images */
+.carousel img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* Smooth transitions for images */
+.carousel img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+    .content-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 145px);
+      margin: 50px 0;
+      padding: 0 20px;
+      z-index: 1;
+    }
+
+    .team-images {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 85px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .team-text {
+      width: 70%;
+      object-fit: contain;
+      margin: 0 auto;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .team-text:hover {
+      transform: scale(1.02) translateY(-5px);
+      filter: brightness(1.1);
+    }
+
+    .footer {
+      width: 100%;
+      height: 65px;
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .footer-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      font-size: 14px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .footer-text p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .athletic-journey {
+      padding: 50px 20px;
+      text-align: left;
+      background: url('aboutBG.png') no-repeat center center; /* Apply background image */
+      background-size: cover; /* Ensure the image covers the entire section */
+      margin: 0; /* Remove margin to span the entire width */
+      width: 100%; /* Ensure the section spans the full width of the page */
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      color: #013C10; /* Adjust text color for readability */
+    }
+
+    .journey-content {
+      display: flex;
+      gap: 150px;
+      align-items: flex-start;
+      max-width: 1200px; /* Optional: Limit content width */
+      margin: auto; /* Center content horizontally */
+    }
+
+    .text-content {
+      flex: 1;
+    }
+
+    .text-content p {
+      font-family: 'Pathway Gothic One', sans-serif;
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: #013C10; /* Ensure text is readable on the background */
+    }
+
+    .text-content p strong {
+      font-weight: bold;
+      color: #013C10; /* Highlight bold text for better visibility */
+    }
+
+    .image-slider {
+      flex: 1;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .slider-image {
+      width: 512px; /* Set width to 1080px */
+      height: 512px; /* Set height to 1080px */
+      object-fit: cover; /* Ensure the image fits within the dimensions */
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      margin: auto; /* Center the image horizontally */
+    }
+
+    .gallery-section {
+      padding: 50px 20px;
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    .gallery-section h2 {
+      font-family: 'Pathway Gothic One', sans-serif;
+      font-size: 40px;
+      margin-bottom: 30px;
+      color: #013C10;
+    }
+
+    .carousel-gallery {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      max-width: 1200px;
+      margin: auto;
+      overflow: hidden;
+    }
+
+    .gallery-track {
+      display: flex;
+      transition: transform 0.5s ease;
+      gap: 10px;
+    }
+
+    .gallery-image {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .gallery-image:hover {
+      transform: scale(1.1);
+      filter: brightness(1.2);
+    }
+
+    .carousel-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #013C10;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 24px;
+      z-index: 1;
+    }
+
+    .carousel-button.left {
+      left: 10px;
+    }
+
+    .carousel-button.right {
+      right: 10px;
+    }
+
+    .carousel-button:hover {
+      background-color: #09521b;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div id="page-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <nav class="navbar">
+    <img src="Logo/Logo1.png" alt="Logo" class="logo" onclick="navigate('index.html')">
+    <img src="NavBar.png" alt="Navigation Bar" class="nav-bg">
+
+    <div class="nav-links">
+      <a href="index.html" class="nav-icon" title="Home">
+        <img src="header/HomeIcon.png" alt="Home">
+      </a>
+      <a href="Roster.html" class="nav-icon" title="Roster">
+        <img src="header/RosterIcon.png" alt="Roster">
+      </a>
+      <a href="IARMS_LP.html" class="nav-icon" title="Portal">
+        <img src="header/PortalIcon.png" alt="Portal">
+      </a>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/profile.php?id=100089995141030" target="_blank" onclick="fadeOpen(event, this.href)">
+        <img src="SocMed/fb.png" alt="Facebook">
+      </a>
+      <a href="https://www.instagram.com/cefi_zen/" target="_blank" onclick="fadeOpen(event, this.href)">
+        <img src="SocMed/ig.png" alt="Instagram">
+      </a>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search..." class="search-input">
+      <button class="search-button">
+        <img src="searchbtn.png" alt="Search" class="search-icon">
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero-banner">
+    <img src="HeroBanner/hb1.png" alt="Hero Banner" class="hero-img">
+    <div class="hero-text">CEFI ATHLETICS DEPARTMENT</div>
+  </section>
+
+  <section class="news-section">
+    <h2>News & Updates</h2>
+    <div class="carousel">
+      <button class="carousel-button left" onclick="moveSlide(-1)">&#10094;</button>
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide">
+          <a href="https://www.facebook.com/photo?fbid=682098004800032&set=a.113527101657128" target="_blank"><img src="News/image 1.jpg" alt="News 1"></a>
+          <a href="https://www.facebook.com/photo/?fbid=531025463407794&set=a.119244247919253" target="_blank"><img src="News/image 2.jpg" alt="News 2"></a>
+          <a href="https://www.facebook.com/photo/?fbid=1086413753295617&set=a.610608674209463" target="_blank"><img src="News/image 3.jpg" alt="News 3"></a>
+        </div>
+        <div class="carousel-slide">
+          <a href="https://www.facebook.com/your-post4" target="_blank"><img src="news/news4.jpg" alt="News 4"></a>
+          <a href="https://www.facebook.com/your-post5" target="_blank"><img src="news/news5.jpg" alt="News 5"></a>
+          <a href="https://www.facebook.com/your-post6" target="_blank"><img src="news/news6.jpg" alt="News 6"></a>
+        </div>
+      </div>
+      <button class="carousel-button right" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <section class="athletic-journey">
+    
+    <div class="journey-content">
+        <div class="text-content">
+          <h2>Your Athletic Journey Starts Here</h2><br>
+          <p><strong>Comprehensive Sports Programs</strong><br>
+        CEFI offers a variety of athletic opportunities including basketball, volleyball, futsal, badminton, track & field, and more—each guided by experienced coaches and a student-first approach.</p>
+
+        <p><strong>Athlete Training & Support</strong><br>
+        Our athletes benefit from structured training schedules, wellness programs, and mentorship that promote physical development, mental strength, and personal growth.</p>
+
+        <p><strong>CEFI Events & Tournaments</strong><br>
+        Throughout the school year, we organize intramurals, inter-school competitions, and special athletic events that showcase student talents and foster school spirit.</p>
+
+        <p><strong>Student-Athlete Success</strong><br>
+        We advocate for academic and athletic balance. Our department works hand-in-hand with academic coordinators to ensure student-athletes thrive both in the classroom and in their sport.</p>
+      </div>
+
+      <!-- Single image slider -->
+      <div class="image-slider">    <img src="News/image 1.jpg" alt="Athletic Journey Image" class="slider-image">    </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <h2>Gallery</h2>
+    <div class="carousel-gallery">
+      <button class="carousel-button left" onclick="moveGallerySlide(-1)">&#10094;</button>
+      <div class="gallery-track">
+        <img src="Gallery/image1.jpg" alt="Gallery Image 1" class="gallery-image">
+        <img src="Gallery/image2.jpg" alt="Gallery Image 2" class="gallery-image">
+        <img src="Gallery/image3.jpg" alt="Gallery Image 3" class="gallery-image">
+        <img src="Gallery/image4.jpg" alt="Gallery Image 4" class="gallery-image">
+        <img src="Gallery/image5.jpg" alt="Gallery Image 5" class="gallery-image">
+        <img src="Gallery/image6.jpg" alt="Gallery Image 6" class="gallery-image">
+        <img src="Gallery/image7.jpg" alt="Gallery Image 7" class="gallery-image">
+        <img src="Gallery/image8.jpg" alt="Gallery Image 8" class="gallery-image">
+        <img src="Gallery/image9.jpg" alt="Gallery Image 9" class="gallery-image">
+        <img src="Gallery/image10.jpg" alt="Gallery Image 10" class="gallery-image">
+        <img src="Gallery/image11.jpg" alt="Gallery Image 11" class="gallery-image">
+        <img src="Gallery/image12.jpg" alt="Gallery Image 12" class="gallery-image">
+        <img src="Gallery/image13.jpg" alt="Gallery Image 13" class="gallery-image">
+        <img src="Gallery/image14.jpg" alt="Gallery Image 14" class="gallery-image">
+        <img src="Gallery/image15.jpg" alt="Gallery Image 15" class="gallery-image">
+      </div>
+      <button class="carousel-button right" onclick="moveGallerySlide(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <main class="content-container">
+    <div class="team-images">
+      <img src="director.png" alt="Athletics Director" class="team-text">
+      <img src="org.png" alt="Organization Chart" class="team-text">
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="Footer.png" alt="Footer Background">
+    <div class="footer-text">
+      <p>&copy; 2025 Calayan Educational Foundation Inc.<br>
+        Information and Communications Technology Department</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.getElementById('page-loader').classList.add('hidden');
+    });
+
+    let currentSlide = 0;
+    function moveSlide(direction) {
+      const track = document.getElementById('carouselTrack');
+      const slides = track.children.length;
+      currentSlide = (currentSlide + direction + slides) % slides;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    let currentJourneySlide = 0;
+
+    function moveJourneySlide(direction) {
+      const track = document.querySelector('.slider-track');
+      const slides = track.children.length;
+      currentJourneySlide = (currentJourneySlide + direction + slides) % slides;
+      track.style.transform = `translateX(-${currentJourneySlide * 100}%)`;
+    }
+
+    const images = [
+      "news/image 1.jpg",
+      "news/image 2.jpg",
+      "news/image 3.jpg"
+    ];
+    let currentImageIndex = 0;
+
+    function changeImage() {
+      const sliderImage = document.querySelector('.slider-image');
+      currentImageIndex = (currentImageIndex + 1) % images.length;
+      sliderImage.src = images[currentImageIndex];
+    }
+
+    setInterval(changeImage, 3000); // Change image every 1 second
+
+    let currentGallerySlide = 0;
+
+    function moveGallerySlide(direction) {
+      const track = document.querySelector('.gallery-track');
+      const totalImages = track.children.length;
+      const visibleImages = 5; // Number of thumbnails visible at a time
+      const maxSlides = Math.ceil(totalImages / visibleImages);
+
+      currentGallerySlide = (currentGallerySlide + direction + maxSlides) % maxSlides;
+      track.style.transform = `translateX(-${currentGallerySlide * 100}%)`;
+    }
+  </script>
+</body>
+</html>

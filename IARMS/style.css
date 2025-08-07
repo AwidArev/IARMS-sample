@@ -1,0 +1,304 @@
+/* General Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+  
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+  }
+  
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  /* Loader */
+  #page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  
+  #page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #DFA611;
+    border-top-color: #013C10;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  /* Slider */
+  .slider-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+  }
+  
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: opacity 1s ease-in-out, transform 6s cubic-bezier(0.25, 0.1, 0.25, 1);
+    z-index: 0;
+  }
+  
+  .slide.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+  }
+  
+  /* Navbar */
+  .navbar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: 80px;
+  }
+  
+  .logo {
+    position: absolute;
+    top: 15px;
+    left: 35px;
+    height: 30px;
+    cursor: pointer;
+    z-index: 3;
+  }
+  
+  .nav-bg {
+    width: 120%;
+    height: 60px;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  
+  .nav-links {
+    position: absolute;
+    right: 1015px;
+    top: 30px;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 75px;
+    z-index: 3;
+  }
+  
+  .nav-icon {
+    position: relative;
+    left: 150px;
+    width: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .nav-icon img {
+    width: 100%;
+    object-fit: contain;
+  }
+  
+  .nav-icon:hover {
+    transform: scale(1.1);
+  }
+  
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-family: 'Pathway Gothic One', sans-serif;
+    position: relative;
+    padding: 5px 0;
+  }
+  
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+  
+  .social-icons {
+    position: absolute;
+    right: 60px;
+    top: 30px;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 35px;
+    z-index: 3;
+  }
+  
+  .social-icons img {
+    height: 32px;
+    padding: 3px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+  
+  .social-icons img:hover {
+    filter: brightness(1.2);
+    transform: scale(1.1);
+  }
+  
+  /* Search Bar */
+  .search-container {
+    position: absolute;
+    top: 9px;
+    left: 300px;
+    display: flex;
+    align-items: center;
+    z-index: 3;
+    max-width: 200px;
+  }
+  
+  .search-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px solid #013C10;
+    border-radius: 25px;
+    font-size: 16px;
+    font-family: 'Pathway Gothic One', sans-serif;
+    padding-right: 45px;
+  }
+  
+  .search-input:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  }
+  
+  .search-button {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+  }
+  
+  .search-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  /* Slider Content */
+  .slider-content {
+    position: absolute;
+    top: 350px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 2;
+    padding: 80px;
+  }
+  
+  .slider-content h1 {
+    font-size: 85px;
+    font-family: 'Pathway Gothic One', sans-serif;
+    margin-bottom: 15px;
+  }
+  
+  .slider-content p {
+    font-size: 25px;
+    font-family: 'Pathway Gothic One', sans-serif;
+    line-height: 1.5;
+  }
+  
+  /* Explore Button */
+  .explore-btn {
+    position: absolute;
+    bottom: 250px;
+    left: 47%;
+    transform: translatey(5%);
+    background-color: #013C10;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-family: 'Pathway Gothic One', sans-serif;
+    cursor: pointer;
+    border-radius: 10px;
+    z-index: 2;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+  
+  .explore-btn:hover {
+    background-color: #016B15;
+    transform: scale(1.1);
+  }
+  
+  /* Footer */
+  .footer {
+    width: 100%;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+    height: 65px;
+  }
+  
+  .footer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .footer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  }
+  
